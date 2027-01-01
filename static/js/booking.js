@@ -272,7 +272,7 @@
           return;
         }
         if (j && j.error === 'rate_limit') {
-          err.textContent = 'Too many bookings right now, so nothing was sent. Please message us on WhatsApp +92 345 5052261.'; err.hidden = false;
+          err.textContent = 'We already have several requests, so this one was not sent. Please message us on WhatsApp +92 345 5052261.'; err.hidden = false;
           btn.disabled = false; btn.textContent = label;
           return;
         }
