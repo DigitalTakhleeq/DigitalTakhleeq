@@ -1,12 +1,12 @@
 /* Visitor statistics, without cookies: a random id kept in the browser, the page, where the visit came from,
    the device, the country, how long the page was read, and a few clicks. Sent to our own Google Apps Script
    (see config.js). Nothing is sent for Do Not Track / Global Privacy Control, on localhost, or from a browser
-   that has signed in to the dashboard. */
+   that has opened the site once with ?notrack. */
 (function () {
   var api = window.DT_API, store;
   if (!api || !/^https?:$/.test(location.protocol) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
   if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
-  try { store = window.localStorage; if (store.getItem('dt-notrack')) return; } catch (e) { return; }
+  try { store = window.localStorage; if (/[?&]notrack\b/.test(location.search)) store.setItem('dt-notrack', '1'); if (store.getItem('dt-notrack')) return; } catch (e) { return; }
 
   function id() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
   function keep(box, key) { var v = box.getItem(key); if (!v) { v = id(); box.setItem(key, v); } return v; }
