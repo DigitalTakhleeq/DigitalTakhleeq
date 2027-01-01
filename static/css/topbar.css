@@ -1,0 +1,92 @@
+/* ---------- Top bar (home page) ----------
+   Desktop: the first thing on the page, as wide as the content (so its edges line up with the cards). It is not fixed:
+   it scrolls away with the hero, and the section rings on the left do the navigating.
+   Tablet and phone (under 1000px): a flat bar across the top of the screen, no floating card, frosted so the page
+   blurs behind it. It slides up out of view as you scroll down and slides back as you scroll up. The toggle opens the links as a frosted panel that unrolls from the bar. (static/js/topbar.js) */
+.topbar { position: relative; width: 100%; max-width: var(--services-width); margin: 0 auto; }
+.topbar__scrim, .menu, .topbar__menu { display: none; }
+
+.topbar__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; }
+.topbar__actions { display: flex; align-items: center; gap: 8px; }
+.topbar__cta { min-height: 34px; }
+
+@media (max-width: 999px) {
+  .page:has(> .topbar) { padding-top: 56px; }
+  .case-top, .book__top, .legal-top { height: 56px; padding: 0; }   /* the project, booking and policy pages: room for the fixed bar */
+
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 60; max-width: none; margin: 0;
+    transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+    pointer-events: none;                                  /* the box also holds the hidden menu, so it must not catch taps meant for the page under it */
+  }
+  .topbar__bar, .menu, .topbar.is-open .topbar__scrim { pointer-events: auto; }
+  /* Scrolling down slides the bar up out of view; scrolling up slides it back (static/js/topbar.js) */
+  .topbar.is-hidden:not(.is-open) { transform: translateY(-57px); pointer-events: none; }      /* it only slides: it never fades, so it is never see-through while it moves */
+  .topbar.is-hidden:not(.is-open) .topbar__bar { pointer-events: none; }
+
+  .topbar__bar {
+    position: relative; z-index: 1; height: 56px; padding: 0 clamp(20px, 4vw, 48px);
+    background: rgba(240, 240, 238, .7);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+    box-shadow: 0 1px 0 var(--line);
+  }
+  .topbar__cta, .topbar__work { display: none; }
+  .topbar--simple .topbar__cta { display: inline-flex; }   /* the 404 page keeps its one button on a phone */
+  .topbar--simple .topbar__actions { margin-right: 0; }
+  .topbar__actions { margin-right: -10px; }
+  .topbar__menu {
+    display: grid; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 8px;
+    background: none; color: var(--ink); cursor: pointer; place-items: center;
+    -webkit-appearance: none; appearance: none;
+  }
+  .topbar__menu:focus-visible, .menu a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .topbar__bars { position: relative; display: block; width: 18px; height: 10px; }
+  .topbar__bars i { position: absolute; left: 0; width: 18px; height: 2.2px; border-radius: 1.1px; background: currentColor; transition: transform .4s cubic-bezier(.2, .7, .2, 1), top .4s cubic-bezier(.2, .7, .2, 1); }
+  .topbar__bars i:first-child { top: 1px; }
+  .topbar__bars i:last-child { top: 7px; }
+  .topbar.is-open .topbar__bars i:first-child { top: 4px; transform: rotate(45deg); }
+  .topbar.is-open .topbar__bars i:last-child { top: 4px; transform: rotate(-45deg); }
+
+  /* The links unroll from the bar, edge to edge, and the page behind softens */
+  .menu, .topbar__scrim { display: block; visibility: hidden; }
+  .topbar__scrim { position: fixed; inset: 0; z-index: 0; opacity: 0; background: rgba(240, 240, 238, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: opacity .4s ease, visibility 0s linear .4s; pointer-events: none; }
+  .menu {
+    position: relative; z-index: 1; padding: 4px clamp(20px, 4vw, 48px) 20px;
+    background: rgba(240, 240, 238, .78);
+    -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
+    box-shadow: 0 1px 0 var(--line);
+    clip-path: inset(0 0 100% 0); transition: clip-path .5s cubic-bezier(.2, .7, .2, 1), visibility 0s linear .5s;
+  }
+  .topbar.is-open .menu { visibility: visible; clip-path: inset(0); transition-delay: 0s; }
+  .topbar.is-open .topbar__scrim { visibility: visible; opacity: 1; transition-delay: 0s; pointer-events: auto; }
+
+  .menu ul { margin: 0; padding: 0; list-style: none; }
+  .menu li + li { box-shadow: 0 -1px 0 var(--line); }
+  .menu li a {
+    display: flex; align-items: center; justify-content: space-between; min-height: 58px;
+    font-size: 24px; font-weight: 500; letter-spacing: -0.035em; text-decoration: none; color: var(--ink);
+  }
+  .menu li a svg { width: 16px; height: 16px; fill: none; stroke: #8a8a88; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .menu .btn { width: 100%; min-height: 50px; margin-top: 16px; border-radius: 10px; font-size: 15px; }
+
+  .menu li, .menu .btn { opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .5s cubic-bezier(.2, .7, .2, 1); }
+  .topbar.is-open .menu li, .topbar.is-open .menu .btn { opacity: 1; transform: none; }
+  .topbar.is-open .menu li:nth-child(1) { transition-delay: .12s; }
+  .topbar.is-open .menu li:nth-child(2) { transition-delay: .16s; }
+  .topbar.is-open .menu li:nth-child(3) { transition-delay: .20s; }
+  .topbar.is-open .menu li:nth-child(4) { transition-delay: .24s; }
+  .topbar.is-open .menu li:nth-child(5) { transition-delay: .28s; }
+  .topbar.is-open .menu .btn { transition-delay: .34s; }
+
+  html.menu-open { overflow: hidden; }
+}
+
+/* Reduced motion: nothing moves, but the bar still fades in and out instead of vanishing at once */
+@media (prefers-reduced-motion: reduce) {
+  .topbar__bars i, .menu, .topbar__scrim, .menu li, .menu .btn { transition: none; }
+  .topbar { transition: opacity .3s ease; }
+  .topbar.is-hidden:not(.is-open) { transform: none; opacity: 0; }
+}
+
+/* The 404 page's header button: smaller than the one on the other pages, on every screen */
+.topbar--simple .topbar__cta { min-width: 0; min-height: 30px; padding: 0 14px; border-radius: 6px; font-size: 13px; }

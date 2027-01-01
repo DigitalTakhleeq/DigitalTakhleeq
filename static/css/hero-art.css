@@ -1,0 +1,79 @@
+/* ---------- Hero art: AI builds a store fast, the team makes it right (static/js/hero-art.js) ----------
+   On the first visit in a session (or a reload) it opens with the intro. It is switched on by a line in the page's <head>
+   (html.hero-intro), never with reduced motion. While it plays, the real headline, intro text, buttons and the rest of the
+   page are hidden and short captions take the headline's place; the page comes back in order at the end. */
+
+.hero .column { position: relative; }
+
+.hero__art { position: relative; z-index: 1; width: 100%; aspect-ratio: 66 / 28; }
+.hero__art svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* phones: the sales card sits under the window (static/js/hero-art.js draws a 430 x 456 picture there) */
+@media (max-width: 640px) { .hero__art { aspect-ratio: 430 / 456; } }
+
+/* hidden while the intro plays */
+html.hero-intro:not(.hi-ready) .hero__title { opacity: 0; }
+html.hero-intro .hero__title .hw {
+  display: inline-block; opacity: 0; transform: translateY(.45em);
+  transition: opacity .5s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i) * 70ms);
+}
+html.hero-intro.hi-title .hero__title .hw { opacity: 1; transform: none; }
+
+/* The intro lines sit where the headline will be, above the picture (never over it). Each word rises out of its own line,
+   one after another; when a line is done the words carry on up and out, and the next line rises in. The last one is
+   the real headline. */
+.hero__cap {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 2; margin: 0; pointer-events: none;
+  font-weight: 500; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.05; letter-spacing: -0.04em;
+}
+.hero__cap .cl { position: absolute; left: 0; top: 0; width: 100%; }
+.hero__cap .ln { color: var(--ink); }
+.hero__cap .ln.muted { color: var(--ink-muted); }
+.hero__cap .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .02em .06em .16em 0; margin: -.02em -.06em -.16em 0; }
+.hero__cap .w > span {
+  display: inline-block; opacity: 0; transform: translateY(112%);
+  transition: transform .8s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * 55ms), opacity .45s ease calc(var(--i) * 55ms);
+}
+.hero__cap .cl.is-in .w > span { opacity: 1; transform: none; }
+.hero__cap .cl.is-past .w > span {
+  opacity: 0; transform: translateY(-112%);
+  transition: transform .55s cubic-bezier(.5, 0, .75, 0) calc(var(--i) * 35ms), opacity .35s ease calc(var(--i) * 35ms);
+}
+
+html.hero-intro .lead,
+html.hero-intro .hero__actions { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+html.hero-intro.hi-lead .lead,
+html.hero-intro.hi-actions .hero__actions { opacity: 1; transform: none; }
+
+html.hero-intro #topbar,
+html.hero-intro .secnav,
+html.hero-intro .rail,
+html.hero-intro .page ~ section,
+html.hero-intro .page ~ footer { opacity: 0; pointer-events: none; transition: opacity .6s ease; }
+html.hero-intro.hi-rest #topbar,
+html.hero-intro.hi-rest .secnav,
+html.hero-intro.hi-rest .rail,
+html.hero-intro.hi-rest .page ~ section,
+html.hero-intro.hi-rest .page ~ footer { opacity: 1; }
+
+/* captions: same type as the headline, stacked in its place */
+.hi-caps { z-index: 2; }
+.hi-cap { position: absolute; inset: 0 auto auto 0; width: 100%; margin: 0; }
+.hi-cap .cw { display: inline-block; opacity: 0; will-change: opacity, transform; }
+
+/* Skip */
+.hi-skip {
+  position: fixed; right: 24px; bottom: 24px; z-index: 50;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 14px;
+  border: 0; border-radius: 8px; background: var(--surface); color: var(--ink);
+  font: 500 13px/1 var(--font-sans); cursor: pointer; box-shadow: 0 0 0 1px var(--line);
+  transition: opacity .3s ease, background-color .18s ease;
+}
+.hi-skip:hover { background: #fff; }
+.hi-skip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hi-skip svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hi-skip.is-gone { opacity: 0; pointer-events: none; }
+@media (max-width: 560px) { .hi-skip { right: 16px; bottom: 16px; } }
+
+/* no single-word last line in the intro text */
+.hero .lead { text-wrap: pretty; }

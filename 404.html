@@ -1,25 +1,47 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found | Digital Takhleeq</title>
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#0B1020">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap">
-<link rel="stylesheet" href="/assets/css/styles.css">
+  <meta charset="utf-8">
+  <!-- This file is served for any address that does not exist, at any depth (for example /a/b/c), so its own links
+       must not depend on where it was loaded from. This sets the site's root as the base for every path below. -->
+  <script>
+    (function () {
+      if (/\/404\.html$/.test(location.pathname)) return;                          // opened directly: paths already work
+      var root = '/';
+      document.write('<base href="' + root + '">');
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found | Digital Takhleeq</title>
+  <link rel="icon" type="image/svg+xml" href="static/img/favicon.svg">
+  <link rel="icon" href="static/img/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
+  <meta name="description" content="We couldn’t find that page.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/main.css">
+  <link rel="stylesheet" href="static/css/topbar.css">
+  <link rel="stylesheet" href="static/css/notfound.css">
+  <link rel="stylesheet" href="static/css/responsive.css">
 </head>
 <body>
-<main class="notfound">
-<div>
-<p class="big">404</p>
-<h1 style="font-size:clamp(1.6rem,4vw,2.4rem)">This page does not exist.</h1>
-<p class="lead" style="text-align:center">The link may be old or mistyped. Head back to the home page and you will find what you need.</p>
-<a class="btn btn-gold" href="/">Back to the home page</a>
-</div>
-</main>
+  <div class="legal-top">
+    <script src="static/js/navbar.js" data-variant="lost"></script>
+  </div>
+
+  <main class="nf">
+    <div class="column">
+      <h1 class="hero__title"><span class="muted">We couldn&rsquo;t find</span> that page.</h1>
+      <p class="lead">It may have moved, or the link may be old.</p>
+
+      <div class="hero__actions">
+        <a class="btn btn--dark" href="./">Back to home</a>
+      </div>
+    </div>
+  </main>
 </body>
 </html>

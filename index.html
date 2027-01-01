@@ -1,637 +1,510 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Digital Takhleeq | Software House in Rawalpindi and Islamabad</title>
-<meta name="description" content="Digital Takhleeq builds websites, automation and custom software as one connected system for growing businesses. Based in Rawalpindi and Islamabad, Pakistan.">
-<link rel="canonical" href="https://digitaltakhleeq.com/">
-<meta name="theme-color" content="#0B1020">
-<meta name="robots" content="index, follow, max-image-preview:large">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // The hero intro (static/js/hero-art.js) plays the first time the home page is opened in a visit, and again on reload.
+    // It does not replay when you come back from another page, and never with reduced motion.
+    // This runs before anything is painted, so the hidden parts of the page never flash in first.
+    (function () {
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var reloaded = !!nav && nav.type === 'reload';
+        if (!reloaded && sessionStorage.getItem('intro-seen')) return;
+        sessionStorage.setItem('intro-seen', '1');
+        var root = document.documentElement;
+        root.className += ' hero-intro';
+        // If the script never runs, the page still shows. hero-art.js cancels this once it takes over, because the intro
+        // waits while the tab is in the background and must not be cut open half way.
+        window.__introFallback = setTimeout(function () { root.classList.remove('hero-intro'); }, 32000);
+      } catch (e) {}
+    })();
+  </script>
+  <title>Digital Takhleeq | Software House in Rawalpindi and Islamabad</title>
+  <link rel="canonical" href="https://digitaltakhleeq.com/">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Digital Takhleeq">
+  <meta property="og:title" content="Digital Takhleeq | Websites, apps and automation">
+  <meta property="og:description" content="We design brands, build websites, apps and automation, and manage social media for businesses.">
+  <meta property="og:url" content="https://digitaltakhleeq.com/">
+  <meta property="og:image" content="https://digitaltakhleeq.com/static/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="static/img/favicon.svg">
+  <link rel="icon" href="static/img/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
+  <meta name="description" content="Digital Takhleeq is a design and development studio in Rawalpindi and Islamabad. We design brands, build websites, apps and automation, and manage social media for businesses.">
 
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Digital Takhleeq">
-<meta property="og:title" content="Digital Takhleeq | We build digital systems that make businesses move">
-<meta property="og:description" content="Websites, growth, automation and custom software, designed to work as one connected system.">
-<meta property="og:url" content="https://digitaltakhleeq.com/">
-<meta property="og:image" content="https://digitaltakhleeq.com/assets/img/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Digital Takhleeq logo on a dark navy background">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Digital Takhleeq | Connected digital systems">
-<meta name="twitter:description" content="Websites, growth, automation and custom software, designed to work as one connected system.">
-<meta name="twitter:image" content="https://digitaltakhleeq.com/assets/img/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/img/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300&family=Noto+Naskh+Arabic:wght@600&display=swap">
-<link rel="stylesheet" href="assets/css/styles.css">
-<script src="assets/js/boot.js"></script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Digital Takhleeq",
-  "url": "https://digitaltakhleeq.com/",
-  "logo": "https://digitaltakhleeq.com/assets/img/icon-512.png",
-  "image": "https://digitaltakhleeq.com/assets/img/og-image.png",
-  "description": "Software house building websites, automation and custom software as one connected system.",
-  "email": "digitaltakhleeq@gmail.com",
-  "telephone": "+923455052261",
-  "address": { "@type": "PostalAddress", "addressLocality": "Rawalpindi", "addressRegion": "Punjab", "addressCountry": "PK" },
-  "areaServed": "Pakistan",
-  "knowsAbout": ["Web development", "Business automation", "Custom software", "Search engine optimization"],
-  "sameAs": [
-    "https://www.facebook.com/digitaltakhleeq",
-    "https://www.instagram.com/digitaltakhleeq",
-    "https://www.linkedin.com/company/digitaltakhleeq",
-    "https://github.com/digitaltakhleeq"
-  ]
-}
-</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
+  <link rel="stylesheet" href="static/css/main.css">
+  <link rel="stylesheet" href="static/css/hero-art.css">
+  <link rel="stylesheet" href="static/css/secnav.css">
+  <link rel="stylesheet" href="static/css/topbar.css">
+  <link rel="stylesheet" href="static/css/process.css">
+  <link rel="stylesheet" href="static/css/work.css">
+  <link rel="stylesheet" href="static/css/testimonials.css">
+  <link rel="stylesheet" href="static/css/pricing.css">
+  <link rel="stylesheet" href="static/css/faq.css">
+  <link rel="stylesheet" href="static/css/cta.css">
+  <link rel="stylesheet" href="static/css/footer.css">
+  <link rel="stylesheet" href="static/css/rail.css">
+  <link rel="stylesheet" href="static/css/responsive.css">
 </head>
-
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="progress" aria-hidden="true"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="secnav-ring" viewBox="0 0 36 36">
+      <circle class="sn__base" cx="18" cy="18" r="16" pathLength="100"/>
+      <circle class="sn__cut" cx="18" cy="18" r="16" pathLength="100"/>
+      <circle class="sn__arc" cx="18" cy="18" r="16" pathLength="100"/>
+    </symbol>
+    <symbol id="plus-thin" viewBox="0 0 24 24">
+      <path d="M12 3v18M3 12h18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+    </symbol>
+  </svg>
 
-<!-- Icon sprite -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-<defs>
-<symbol id="i-web" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 9h18M7 7h.01"/></symbol>
-<symbol id="i-growth" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></symbol>
-<symbol id="i-social" viewBox="0 0 24 24"><path d="M12 4a3 3 0 100 6 3 3 0 000-6zM5 14a3 3 0 100 6 3 3 0 000-6zM19 14a3 3 0 100 6 3 3 0 000-6zM10.5 9.5L6.5 14.5M13.5 9.5L17.5 14.5"/></symbol>
-<symbol id="i-ads" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8zM12 11.5v1"/></symbol>
-<symbol id="i-auto" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
-<symbol id="i-custom" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
-<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
-<symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
-<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
-<symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 7l-10 6L2 7"/></symbol>
-<symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0zM12 7a3 3 0 100 6 3 3 0 000-6z"/></symbol>
-<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
-<symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
-<symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4zM17.5 6.5h.01"/></symbol>
-<symbol id="i-in" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 100 4 2 2 0 000-4z"/></symbol>
-<symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5.1 5.1 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5.1 5.1 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></symbol>
-<symbol id="i-mark" viewBox="0 0 496 726"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M174 0 L168 3 L163 11 L163 134 L159 142 L149 152 L144 155 L14 155 L6 158 L2 162 L0 167 L0 284 L3 290 L6 293 L11 295 L174 295 L182 289 L184 284 L184 170 L187 164 L208 143 L213 140 L312 140 L315 141 L339 165 L341 172 L341 553 L340 558 L337 563 L318 582 L311 585 L214 585 L206 581 L188 563 L184 555 L184 440 L177 431 L171 429 L13 429 L7 431 L2 436 L0 441 L0 558 L3 564 L6 567 L11 569 L141 569 L147 572 L160 585 L163 591 L163 714 L167 721 L176 725 L326 725 L334 722 L337 719 L340 711 L340 612 L343 607 L370 580 L375 577 L481 577 L488 575 L495 566 L495 159 L492 153 L484 148 L376 148 L370 145 L343 118 L340 113 L340 13 L338 7 L331 1 L328 0Z"/></symbol>
-</defs>
-</svg>
+  <!-- Section rings: where you are on the page, and a way to jump (static/js/secnav.js). Hidden in the hero until you scroll or move to the left edge. -->
+  <nav class="secnav" aria-label="Sections">
+    <ol class="secnav__list">
+      <li class="secnav__item"><a class="secnav__link" href="#services"><span class="ring" aria-hidden="true"><svg class="ring__svg" viewBox="0 0 36 36"><use href="#secnav-ring"></use></svg></span><span class="secnav__label">Services</span></a></li>
+      <li class="secnav__item"><a class="secnav__link" href="#work"><span class="ring" aria-hidden="true"><svg class="ring__svg" viewBox="0 0 36 36"><use href="#secnav-ring"></use></svg></span><span class="secnav__label">Work</span></a></li>
+      <li class="secnav__item"><a class="secnav__link" href="#process"><span class="ring" aria-hidden="true"><svg class="ring__svg" viewBox="0 0 36 36"><use href="#secnav-ring"></use></svg></span><span class="secnav__label">Process</span></a></li>
+      <li class="secnav__item"><a class="secnav__link" href="#pricing"><span class="ring" aria-hidden="true"><svg class="ring__svg" viewBox="0 0 36 36"><use href="#secnav-ring"></use></svg></span><span class="secnav__label">Pricing</span></a></li>
+      <li class="secnav__item"><a class="secnav__link" href="#faq"><span class="ring" aria-hidden="true"><svg class="ring__svg" viewBox="0 0 36 36"><use href="#secnav-ring"></use></svg></span><span class="secnav__label">FAQ</span></a></li>
+    </ol>
+  </nav>
 
-<header class="site-header" id="header">
-<div class="wrap header-row">
-<a class="brand" href="#top" aria-label="Digital Takhleeq, back to top">
-<svg class="brand-mark" aria-hidden="true"><use href="#i-mark"/></svg>
-<span class="brand-word"><span>Digital</span> <b>Takhleeq</b></span>
-</a>
-<nav class="nav" aria-label="Main">
-<a href="#services">Services</a>
-<a href="#system">System</a>
-<a href="#work">Work</a>
-<a href="#pricing">Pricing</a>
-<a href="#about">About</a>
-<a href="#contact">Contact</a>
-</nav>
-<a class="btn btn-gold btn-sm header-cta" href="#contact">Start a project</a>
-<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
-</div>
-</header>
+  <div class="page" id="top" data-rail-label="Intro">
 
-<div class="menu" id="menu" hidden>
-<nav aria-label="Mobile">
-<a href="#services">Services</a>
-<a href="#system">System</a>
-<a href="#work">Work</a>
-<a href="#pricing">Pricing</a>
-<a href="#about">About</a>
-<a href="#contact">Contact</a>
-</nav>
-<a class="btn btn-gold" href="#contact">Start a project</a>
-<p class="menu-note">digitaltakhleeq@gmail.com<br>+92 345 5052261</p>
-</div>
+    <script src="static/js/navbar.js" data-variant="home"></script>
 
-<main id="main">
+    <main class="hero">
+      <div class="column">
+        <h1 class="hero__title"><span class="muted">AI builds it fast.</span><br>We make it right.</h1>
 
-<!-- HERO -->
-<section class="hero on-dark" id="top">
-<div class="wrap hero-grid">
-<div class="hero-copy">
-<p class="eyebrow" data-reveal>From ideas to intelligent systems</p>
-<h1 data-reveal style="--d:.06s">We build digital systems that make businesses <span class="gold">move.</span></h1>
-<p class="lead" data-reveal style="--d:.12s">Websites, growth, automation and custom software, designed to work as one connected system.</p>
-<div class="hero-actions" data-reveal style="--d:.18s">
-<a class="btn btn-gold" href="#contact">Start a project <svg class="ic"><use href="#i-arrow"/></svg></a>
-<a class="btn btn-ghost" href="#work">See our work</a>
-</div>
-<p class="hero-note" data-reveal style="--d:.24s">Rawalpindi and Islamabad. Every inquiry gets a reply within 24 hours.</p>
-</div>
+        <!-- A small team of cursors building a website, drawn by static/js/hero-art.js (it also plays the intro) -->
+        <div class="hero__art" aria-hidden="true"></div>
 
-<div class="sys" data-reveal style="--d:.2s" role="img" aria-label="Diagram: your business connects to the Digital Takhleeq system, which links websites, growth, social media, ads, automation and custom systems.">
-<div class="sys-chip"><span class="dot"></span>Your business</div>
-<div class="sys-link"><i></i></div>
-<div class="sys-core">
-<svg class="sys-mark" aria-hidden="true"><use href="#i-mark"/></svg>
-<div><strong>Digital Takhleeq</strong><span>One connected system</span></div>
-</div>
-<div class="sys-link"><i></i></div>
-<ul class="sys-mods">
-<li><svg class="ic"><use href="#i-web"/></svg>Websites</li>
-<li><svg class="ic"><use href="#i-growth"/></svg>Growth</li>
-<li><svg class="ic"><use href="#i-social"/></svg>Social</li>
-<li><svg class="ic"><use href="#i-ads"/></svg>Ads</li>
-<li><svg class="ic"><use href="#i-auto"/></svg>Automation</li>
-<li><svg class="ic"><use href="#i-custom"/></svg>Systems</li>
-</ul>
-</div>
-</div>
+        <p class="lead">
+          Digital Takhleeq is a small studio that designs and builds <span class="hl">websites</span>,
+          <span class="hl">apps</span> and <span class="hl">automations</span> for local businesses.
+          You approve the design first, and you talk to the people writing the code.
+        </p>
 
-<div class="wrap">
-<ul class="facts">
-<li data-reveal><strong>24-hour reply</strong><span>Every inquiry gets a tailored outline back within a day.</span></li>
-<li data-reveal style="--d:.06s"><strong>Fixed milestone quotes</strong><span>40% deposit, 30% at review, 30% at handover.</span></li>
-<li data-reveal style="--d:.12s"><strong>Modular by design</strong><span>Start with one capability and add the rest as you grow.</span></li>
-<li data-reveal style="--d:.18s"><strong>English and Urdu</strong><span>Bilingual websites and ordering flows.</span></li>
-</ul>
-</div>
-</section>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="book.html">Book a call</a>
+          <a class="btn btn--dark" href="#services">Services <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M4 9l4 4 4-4"/></svg></a>
+        </div>
+      </div>
+    </main>
 
-<!-- SERVICES -->
-<section class="section on-light" id="services">
-<div class="wrap">
-<header class="section-head" data-reveal>
-<p class="eyebrow">What we do</p>
-<h2>Six services. One connected system.</h2>
-<p class="lead">Start with what your business needs today. Everything we build is designed to connect with the rest.</p>
-</header>
-<div class="cards">
-<article class="card svc" data-reveal>
-<span class="svc-ic"><svg class="ic"><use href="#i-web"/></svg></span>
-<h3>Websites</h3>
-<p>Fast, mobile-first websites built to turn visitors into enquiries and orders.</p>
-<a class="link" href="#contact" data-service="Websites">Discuss this service <svg class="ic"><use href="#i-arrow"/></svg></a>
-</article>
-<article class="card svc" data-reveal style="--d:.06s">
-<span class="svc-ic"><svg class="ic"><use href="#i-growth"/></svg></span>
-<h3>Digital growth</h3>
-<p>Technical SEO, search strategy and tracking, so the right customers find you.</p>
-<a class="link" href="#contact" data-service="Digital growth">Discuss this service <svg class="ic"><use href="#i-arrow"/></svg></a>
-</article>
-<article class="card svc" data-reveal style="--d:.12s">
-<span class="svc-ic"><svg class="ic"><use href="#i-social"/></svg></span>
-<h3>Social media</h3>
-<p>Consistent, on-brand content and community management for your business pages.</p>
-<a class="link" href="#contact" data-service="Social media">Discuss this service <svg class="ic"><use href="#i-arrow"/></svg></a>
-</article>
-<article class="card svc" data-reveal>
-<span class="svc-ic"><svg class="ic"><use href="#i-ads"/></svg></span>
-<h3>Advertising</h3>
-<p>Paid campaigns with conversion tracking, so you can see what each rupee returns.</p>
-<a class="link" href="#contact" data-service="Advertising">Discuss this service <svg class="ic"><use href="#i-arrow"/></svg></a>
-</article>
-<article class="card svc" data-reveal style="--d:.06s">
-<span class="svc-ic"><svg class="ic"><use href="#i-auto"/></svg></span>
-<h3>Automation</h3>
-<p>Lead routing, WhatsApp alerts and system sync that remove manual follow-up.</p>
-<a class="link" href="#contact" data-service="Automation">Discuss this service <svg class="ic"><use href="#i-arrow"/></svg></a>
-</article>
-<article class="card svc" data-reveal style="--d:.12s">
-<span class="svc-ic"><svg class="ic"><use href="#i-custom"/></svg></span>
-<h3>Custom systems</h3>
-<p>Internal tools, client portals and databases built around how your business works.</p>
-<a class="link" href="#contact" data-service="Custom systems">Discuss this service <svg class="ic"><use href="#i-arrow"/></svg></a>
-</article>
-</div>
-</div>
-</section>
+  </div>
 
-<!-- SYSTEM -->
-<section class="section on-dark" id="system">
-<div class="wrap split">
-<div class="split-copy" data-reveal>
-<p class="eyebrow">The Digital Takhleeq system</p>
-<h2>One system. No disconnected silos.</h2>
-<p class="lead">Most agencies sell a website here and an ad campaign there. We build them to pass data to each other, so every lead is captured, routed and measured.</p>
-<a class="btn btn-ghost" href="#pricing">Build your package</a>
-</div>
+  <!-- Services: four cards in a 2×2 grid. Each illustration is a canvas drawn by static/js/illustrations.js. -->
+  <section class="services" id="services" aria-labelledby="services-title" data-rail-label="Services">
+    <div class="column">
+      <h2 class="services__title" id="services-title"><span class="muted">What we</span> do.</h2>
 
-<div class="journey" id="journey" data-reveal style="--d:.1s">
-<p class="journey-title">Follow one lead through the system</p>
-<ol class="steps">
-<li class="step is-active">
-<button type="button" class="step-btn" aria-expanded="true" aria-controls="step-1">
-<span class="step-num">01</span>
-<span class="step-text"><b>A search or an ad brings a visitor</b><em>Growth, Advertising</em></span>
-</button>
-<div class="step-body" id="step-1"><div><p>Technical SEO and tracked ad campaigns bring people who are already looking for what you offer.</p></div></div>
-</li>
-<li class="step">
-<button type="button" class="step-btn" aria-expanded="false" aria-controls="step-2">
-<span class="step-num">02</span>
-<span class="step-text"><b>The website turns the visit into an enquiry</b><em>Websites</em></span>
-</button>
-<div class="step-body" id="step-2"><div><p>A fast, mobile-first page makes the offer clear and puts one obvious next step in front of the visitor.</p></div></div>
-</li>
-<li class="step">
-<button type="button" class="step-btn" aria-expanded="false" aria-controls="step-3">
-<span class="step-num">03</span>
-<span class="step-text"><b>The lead is captured and routed</b><em>Automation</em></span>
-</button>
-<div class="step-body" id="step-3"><div><p>The form, WhatsApp click or order is saved and sent to the right person, without anyone copying details by hand.</p></div></div>
-</li>
-<li class="step">
-<button type="button" class="step-btn" aria-expanded="false" aria-controls="step-4">
-<span class="step-num">04</span>
-<span class="step-text"><b>Your team gets an alert</b><em>Automation</em></span>
-</button>
-<div class="step-body" id="step-4"><div><p>A WhatsApp or email alert reaches the right team member right away, so follow-up starts while the lead is warm.</p></div></div>
-</li>
-<li class="step">
-<button type="button" class="step-btn" aria-expanded="false" aria-controls="step-5">
-<span class="step-num">05</span>
-<span class="step-text"><b>Analytics show what worked</b><em>Growth, Custom systems</em></span>
-</button>
-<div class="step-body" id="step-5"><div><p>Tracking shows which channels bring enquiries, so you spend more on what works and stop paying for what does not.</p></div></div>
-</li>
-</ol>
-</div>
-</div>
-</section>
+      <ul class="cards">
 
-<!-- PROCESS -->
-<section class="section on-light" id="process">
-<div class="wrap">
-<header class="section-head" data-reveal>
-<p class="eyebrow">How we work</p>
-<h2>Five steps. You know what you receive at each one.</h2>
-</header>
-<ol class="timeline" id="timeline">
-<li data-reveal>
-<span class="t-dot"></span><span class="t-num">01</span>
-<h3>Discover</h3>
-<p>We learn your business, audience, bottleneck and goals.</p>
-<p class="t-out"><small>You receive</small>A scoped brief</p>
-</li>
-<li data-reveal style="--d:.07s">
-<span class="t-dot"></span><span class="t-num">02</span>
-<h3>Strategize</h3>
-<p>We design the connected system, the stack and the milestones.</p>
-<p class="t-out"><small>You receive</small>Architecture and milestone plan</p>
-</li>
-<li data-reveal style="--d:.14s">
-<span class="t-dot"></span><span class="t-num">03</span>
-<h3>Build</h3>
-<p>Design, development and integrations, tested before launch.</p>
-<p class="t-out"><small>You receive</small>A working staging build</p>
-</li>
-<li data-reveal style="--d:.21s">
-<span class="t-dot"></span><span class="t-num">04</span>
-<h3>Launch</h3>
-<p>We go live, switch on analytics and train your team.</p>
-<p class="t-out"><small>You receive</small>Live site and tracking</p>
-</li>
-<li data-reveal style="--d:.28s">
-<span class="t-dot"></span><span class="t-num">05</span>
-<h3>Improve</h3>
-<p>We monitor, maintain and iterate on what the data shows.</p>
-<p class="t-out"><small>You receive</small>Regular review and upgrades</p>
-</li>
-</ol>
-</div>
-</section>
+        <!-- 01 Design -->
+        <li class="card">
+          <div class="card__art">
+            <canvas class="card__canvas" data-scene="design" aria-hidden="true"></canvas>
+          </div>
+          <div class="card__head">
+            <h3 class="card__title">Brand &amp; Product Design</h3>
+            <span class="card__num">01</span>
+          </div>
+          <p class="card__desc">Logos and brand identity, plus the UI and UX design for your website or app. You see and approve the design before anyone writes code.</p>
+        </li>
 
-<!-- WORK -->
-<section class="section on-dark" id="work">
-<div class="wrap">
-<header class="section-head" data-reveal>
-<p class="eyebrow">Selected work</p>
-<h2>Real businesses. Live websites.</h2>
-<p class="lead">Two recent projects, both live. Open them and judge for yourself.</p>
-</header>
-<div class="work-grid">
+        <!-- 02 Websites & apps -->
+        <li class="card">
+          <div class="card__art">
+            <canvas class="card__canvas" data-scene="apps" aria-hidden="true"></canvas>
+          </div>
+          <div class="card__head">
+            <h3 class="card__title">Websites &amp; Apps</h3>
+            <span class="card__num">02</span>
+          </div>
+          <p class="card__desc">Responsive websites, web apps and mobile apps, from a simple marketing site to custom business software.</p>
+        </li>
 
-<!-- PROJECT 1: replace the image by saving a screenshot as assets/projects/dairyandco.jpg (1280x800) -->
-<article class="work-card" data-reveal>
-<a class="shot" href="https://dairyandco.com/" target="_blank" rel="noopener" aria-label="Visit the Dairy and Co. website (opens in a new tab)">
-<span class="shot-fallback"><span class="bar"><i></i><i></i><i></i><em>dairyandco.com</em></span><strong>Dairy &amp; Co.</strong></span>
-<img src="assets/projects/dairyandco.jpg" alt="Dairy and Co. website shown on a laptop and phone" width="1280" height="800" loading="lazy" decoding="async">
-</a>
-<div class="work-body">
-<ul class="tags"><li>Website</li><li>English and Urdu</li><li>WhatsApp ordering</li></ul>
-<h3>Dairy &amp; Co.</h3>
-<p>Fresh milk and yogurt from a Tench Bhatta dairy. Customers switch between English and Urdu, fill a basket and send the order straight to WhatsApp.</p>
-<a class="link" href="https://dairyandco.com/" target="_blank" rel="noopener">Visit live site <svg class="ic"><use href="#i-ext"/></svg></a>
-</div>
-</article>
+        <!-- 03 Automation -->
+        <li class="card">
+          <div class="card__art">
+            <canvas class="card__canvas" data-scene="automation" aria-hidden="true"></canvas>
+          </div>
+          <div class="card__head">
+            <h3 class="card__title">AI &amp; Automation</h3>
+            <span class="card__num">03</span>
+          </div>
+          <p class="card__desc">AI agents and workflows that answer routine messages, follow up with leads and take repeat tasks off your team.</p>
+        </li>
 
-<!-- PROJECT 2: replace the image by saving a screenshot as assets/projects/bbc-academy.jpg (1280x800) -->
-<article class="work-card" data-reveal style="--d:.08s">
-<a class="shot" href="https://bbcombatacadmey.site/" target="_blank" rel="noopener" aria-label="Visit the BBC Academy website (opens in a new tab)">
-<span class="shot-fallback"><span class="bar"><i></i><i></i><i></i><em>bbcombatacadmey.site</em></span><strong>BBC Academy</strong></span>
-<img src="assets/projects/bbc-academy.jpg" alt="BBC Academy website shown on a laptop and phone" width="1280" height="800" loading="lazy" decoding="async">
-</a>
-<div class="work-body">
-<ul class="tags"><li>Website</li><li>Schedules and pricing</li><li>WhatsApp booking</li></ul>
-<h3>BBC Academy</h3>
-<p>Karate, boxing, kickboxing and MMA across two branches in Islamabad and Rawalpindi. Visitors see programs, schedules and pricing, then book a free first class.</p>
-<a class="link" href="https://bbcombatacadmey.site/" target="_blank" rel="noopener">Visit live site <svg class="ic"><use href="#i-ext"/></svg></a>
-</div>
-</article>
+        <!-- 04 Marketing -->
+        <li class="card">
+          <div class="card__art">
+            <canvas class="card__canvas" data-scene="marketing" aria-hidden="true"></canvas>
+          </div>
+          <div class="card__head">
+            <h3 class="card__title">Social Media Marketing</h3>
+            <span class="card__num">04</span>
+          </div>
+          <p class="card__desc">Content, campaigns and community management for your social accounts, planned month by month.</p>
+        </li>
 
-<!-- NEXT PROJECT SLOT: edit the text below, or turn it into a full card like the two above -->
-<article class="work-card work-next" data-reveal style="--d:.16s">
-<div class="work-next-in">
-<span class="pill">In progress</span>
-<h3>Your project could be next</h3>
-<p>We are finishing new client work. The next project shown here could be yours.</p>
-<a class="btn btn-gold btn-sm" href="#contact">Start a project <svg class="ic"><use href="#i-arrow"/></svg></a>
-</div>
-</article>
+      </ul>
+    </div>
+  </section>
 
-</div>
-</div>
-</section>
+  <!-- Work: selected projects. Each card will link to its own details page. -->
+  <section class="work" id="work" aria-labelledby="work-title" data-rail-label="Work">
+    <div class="column">
+      <h2 class="work__title" id="work-title"><span class="muted">Our</span> work.</h2>
 
-<!-- PRICING -->
-<section class="section on-light" id="pricing">
-<div class="wrap">
-<header class="section-head" data-reveal>
-<p class="eyebrow">Pricing</p>
-<h2>Build your package.</h2>
-<p class="lead">Pick what you need and the scope for each. You get a starting figure in PKR now, and a fixed milestone quote after a short discovery call.</p>
-</header>
+      <article class="project">
+        <div class="project__media">
+          <img src="static/img/projects/patiala-jewellers.png" width="612" height="644" alt="Patiala Jewellers logo: a gold PJ monogram with a crown above the wordmark" loading="lazy" decoding="async">
+        </div>
 
-<div class="pricing" data-reveal>
-<div class="caps" id="caps" role="group" aria-label="Capabilities">
-<p class="caps-msg" id="capsMsg">Loading packages...</p>
-<noscript><p class="caps-msg">The package builder needs JavaScript. Message us on WhatsApp at +92 345 5052261 and we will send a quote.</p></noscript>
-</div>
+        <div class="project__body">
+        <div class="project__main">
+          <span class="project__eyebrow">Jewellery brand</span>
+          <h3 class="project__name">Patiala Jewellers</h3>
+          <p class="project__desc">A website, a brand identity and printed stationery for a jewellery brand, all built around the logo its customers already know.</p>
+        </div>
 
-<aside class="quote" id="quote" aria-label="Your package">
-<div class="quote-view" id="quoteView">
-<p class="quote-label">Estimated starting investment</p>
-<div class="quote-totals" aria-live="polite">
-<div class="quote-total" id="quoteOnceBox"><span class="quote-tl">One-time project</span><p class="quote-figure" id="quoteOnce">PKR 0</p></div>
-<div class="quote-total quote-total-m" id="quoteMonthlyBox" hidden><span class="quote-tl">Monthly retainer</span><p class="quote-figure" id="quoteMonthly">PKR 0</p></div>
-</div>
-<ul class="quote-lines" id="quoteLines"></ul>
-<p class="quote-note" id="quoteNote"></p>
-<div class="quote-actions" id="quoteActions">
-<a class="btn btn-gold btn-block" id="quoteWa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg> Get quote on WhatsApp</a>
-<button class="btn btn-ghost btn-block" type="button" id="quoteMail" hidden><svg class="ic"><use href="#i-mail"/></svg> Send quote by email</button>
-</div>
-<a class="quote-alt" href="#contact">Prefer to describe your project? Use the contact form</a>
-</div>
+        <ol class="deliver" aria-label="What we delivered">
+          <li>
+            <span class="deliver__no">01</span>
+            <div><h4 class="deliver__title">Website</h4><p class="deliver__desc">Designed and built from scratch, with the full product range listed.</p></div>
+          </li>
+          <li>
+            <span class="deliver__no">02</span>
+            <div><h4 class="deliver__title">Branding</h4><p class="deliver__desc">An identity built around their existing logo, used on the site and in print.</p></div>
+          </li>
+          <li>
+            <span class="deliver__no">03</span>
+            <div><h4 class="deliver__title">Product design</h4><p class="deliver__desc">Clean, consistent product images made to match the brand.</p></div>
+          </li>
+        </ol>
 
-<form class="quote-form" id="quoteForm" action="api/contact.php" method="post" hidden novalidate>
-<p class="quote-label">Send this package by email</p>
-<ul class="quote-lines quote-lines-sm" id="quoteFormLines"></ul>
-<div class="field"><label for="q-name">Full name <span aria-hidden="true">*</span></label><input id="q-name" name="name" type="text" autocomplete="name" required maxlength="100"><p class="err" data-err="name"></p></div>
-<div class="field"><label for="q-email">Email address <span aria-hidden="true">*</span></label><input id="q-email" name="email" type="email" autocomplete="email" required maxlength="254"><p class="err" data-err="email"></p></div>
-<div class="field"><label for="q-phone">Phone or WhatsApp</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"><p class="err" data-err="phone"></p></div>
-<div class="field"><label for="q-message">Anything we should know? (optional)</label><textarea id="q-message" name="message" rows="3" maxlength="2000"></textarea></div>
-<div class="hp" aria-hidden="true"><label for="q-website">Leave this field empty</label><input id="q-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-<input type="hidden" name="ts" id="q-ts" value="">
-<div class="field consent"><label class="check"><input id="q-consent" type="checkbox" name="consent" value="yes" required><span class="check-box"><svg class="ic"><use href="#i-check"/></svg></span><span>I agree that Digital Takhleeq may use these details to reply to my inquiry, as described in the <a href="privacy.html">Privacy Policy</a>.</span></label><p class="err" data-err="consent"></p></div>
-<p class="form-status" id="quoteStatus" role="status" aria-live="polite"></p>
-<div class="quote-actions">
-<button class="btn btn-gold btn-block" type="submit" id="quoteSend"><span class="btn-label">Send package</span><span class="spinner" aria-hidden="true"></span></button>
-<button class="btn btn-ghost btn-block" type="button" id="quoteBack">Back to package</button>
-</div>
-</form>
+        <div class="project__cta">
+          <a class="btn btn--dark btn--cta" href="projects/patiala-jewellers.html">
+            Read case study
+            <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M9 4l4 4-4 4"/></svg></span>
+          </a>
+        </div>
+        </div>
+      </article>
+    </div>
+  </section>
 
-<div class="quote-state" id="quoteSuccess" hidden tabindex="-1">
-<span class="success-ic"><svg class="ic"><use href="#i-check"/></svg></span>
-<h3>Package sent.</h3>
-<p>We emailed you a copy of what you selected. Expect a reply within 24 hours.</p>
-<button class="btn btn-ghost btn-sm" type="button" id="quoteAgain">Back to package</button>
-</div>
+  <!-- Process: sticky ring (built by static/js/process.js) beside a timeline of steps. -->
+  <section class="process" id="process" aria-labelledby="process-title" data-rail-label="Process">
+    <div class="column">
+      <h2 class="process__title" id="process-title"><span class="muted">How a project</span> runs.</h2>
 
-<div class="quote-state" id="quoteFallback" hidden tabindex="-1">
-<h3>We could not send that just now.</h3>
-<p>Nothing is lost. Your package is ready as a message, so send it from WhatsApp or your email app.</p>
-<div class="fallback-actions">
-<a class="btn btn-gold btn-sm" id="qfbWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
-<a class="btn btn-ghost btn-sm" id="qfbMail" href="#">Send from email</a>
-</div>
-<button class="btn-text" type="button" id="quoteFbBack">Back to package</button>
-</div>
-</aside>
-</div>
-</div>
-</section>
+      <div class="process__body">
+        <aside class="process__ring" aria-hidden="true"></aside>
 
-<!-- ABOUT -->
-<section class="section on-dark" id="about">
-<div class="wrap">
-<div class="about-top">
-<header data-reveal>
-<p class="eyebrow">About Digital Takhleeq</p>
-<h2>Technology is the mechanism. Business improvement is the value.</h2>
-</header>
-<div class="about-text" data-reveal style="--d:.08s">
-<p><b>Takhleeq</b> (<span class="ur" lang="ur" dir="rtl">تخلیق</span>) means conscious creation. We start with your commercial reality: your audience, your sales flow and the places where work leaks away.</p>
-<p>Only once that is clear do we design the technical solution, so every rupee or dollar you invest has a reason behind it.</p>
-</div>
-</div>
+        <div class="timeline">
+          <div class="tl-rail" aria-hidden="true"><span class="tl-rail__fill"></span><span class="tl-rail__dot"></span></div>
+        <ol class="steps">
+        <li class="step" data-name="Discovery">
+          <span class="step__node" aria-hidden="true"></span>
+          <div class="step__card">
+            <span class="step__no">Step 01</span>
+            <h3 class="step__title">Discovery</h3>
+            <p class="step__desc">We start with a call about your business, your customers and what the project needs to do. Then we agree on scope, timeline and budget.</p>
+          </div>
+        </li>
 
-<ul class="principles">
-<li class="card-d" data-reveal><h3>Connected by default</h3><p>Websites, ads, automation and databases pass data to each other automatically.</p></li>
-<li class="card-d" data-reveal style="--d:.07s"><h3>No vanity numbers</h3><p>We do not inflate metrics, invent reviews or hide shortcuts behind buzzwords.</p></li>
-<li class="card-d" data-reveal style="--d:.14s"><h3>Built to last</h3><p>Clean, maintainable code that can scale without a rewrite.</p></li>
-</ul>
+        <li class="step" data-name="Planning">
+          <span class="step__node" aria-hidden="true"></span>
+          <div class="step__card">
+            <span class="step__no">Step 02</span>
+            <h3 class="step__title">Planning</h3>
+            <p class="step__desc">We write down what will be built: pages and features, content, milestones and dates. Everyone agrees on the plan before design starts.</p>
+          </div>
+        </li>
+        <li class="step" data-name="Design">
+          <span class="step__node" aria-hidden="true"></span>
+          <div class="step__card">
+            <span class="step__no">Step 03</span>
+            <h3 class="step__title">Design</h3>
+            <p class="step__desc">We design the brand, layout and key screens first and share them for feedback. The direction is settled before any code is written.</p>
+          </div>
+        </li>
 
-<!--
-TEAM BLOCK (hidden until you have real names and photos)
-1. Save photos in assets/team/ (square, at least 400 x 400).
-2. Delete the comment markers around this block and edit the text.
+        <li class="step" data-name="Development">
+          <span class="step__node" aria-hidden="true"></span>
+          <div class="step__card">
+            <span class="step__no">Step 04</span>
+            <h3 class="step__title">Development</h3>
+            <p class="step__desc">We build the site or app, share previews along the way and test it on real devices.</p>
+          </div>
+        </li>
 
-<div class="team" data-reveal>
-<p class="eyebrow">The people you will work with</p>
-<ul class="team-grid">
-<li class="card-d"><img src="assets/team/name.jpg" alt="Full name" width="96" height="96"><h3>Full name</h3><span>Role</span><p>One line on experience.</p></li>
-</ul>
-</div>
--->
+        <li class="step" data-name="Launch">
+          <span class="step__node" aria-hidden="true"></span>
+          <div class="step__card">
+            <span class="step__no">Step 05</span>
+            <h3 class="step__title">Launch</h3>
+            <p class="step__desc">Final checks, domain and hosting setup, then we go live. We walk your team through how to manage it.</p>
+          </div>
+        </li>
 
-<dl class="stack" data-reveal>
-<div><dt>Frontend</dt><dd>HTML5, CSS, JavaScript, React, Next.js</dd></div>
-<div><dt>Backend and APIs</dt><dd>PHP, Python, Node.js, REST APIs, webhooks</dd></div>
-<div><dt>Data and storage</dt><dd>PostgreSQL, Supabase, Redis</dd></div>
-<div><dt>Automation</dt><dd>WhatsApp Business Cloud API, Zapier, Make, CRM integrations</dd></div>
-</dl>
-</div>
-</section>
+        <li class="step" data-name="Support">
+          <span class="step__node" aria-hidden="true"></span>
+          <div class="step__card">
+            <span class="step__no">Step 06</span>
+            <h3 class="step__title">Support</h3>
+            <p class="step__desc">After launch we fix bugs and make updates. When you are ready, we can add marketing or automation.</p>
+          </div>
+        </li>
+        </ol>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<!-- FAQ -->
-<section class="section on-light" id="faq">
-<div class="wrap split split-faq">
-<header class="split-copy" data-reveal>
-<p class="eyebrow">Questions</p>
-<h2>Before you reach out.</h2>
-</header>
-<div class="faq" data-reveal style="--d:.08s">
-<div class="faq-item">
-<h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-1">How accurate is the starting estimate?<span class="faq-i" aria-hidden="true"></span></button></h3>
-<div class="faq-a" id="faq-1"><div><p>It is a realistic baseline for professional work. In a short discovery call we define the exact deliverables and lock in a fixed milestone quote.</p></div></div>
-</div>
-<div class="faq-item">
-<h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-2">Do I have to buy every service together?<span class="faq-i" aria-hidden="true"></span></button></h3>
-<div class="faq-a" id="faq-2"><div><p>No. Start with one capability, such as a website or automation, and add more as your revenue grows. Everything we build connects modularly.</p></div></div>
-</div>
-<div class="faq-item">
-<h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-3">What are the payment milestones?<span class="faq-i" aria-hidden="true"></span></button></h3>
-<div class="faq-a" id="faq-3"><div><p>Typically 40% as a deposit, 30% at milestone review and 30% at final verification and handover.</p></div></div>
-</div>
-<div class="faq-item">
-<h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-4">What happens after I send the form?<span class="faq-i" aria-hidden="true"></span></button></h3>
-<div class="faq-a" id="faq-4"><div><p>We review your requirements and reply with a tailored architecture outline within 24 hours. You also get a confirmation email straight away.</p></div></div>
-</div>
-</div>
-</div>
-</section>
+  <!-- Testimonials: HIDDEN for now and filled with placeholder text.
+       To show it: replace the placeholders with real quotes, delete the `hidden` attribute and add data-rail-label="Clients". -->
+  <section class="testimonials" id="testimonials" aria-labelledby="testimonials-title" hidden>
+    <div class="column">
+      <h2 class="testimonials__title" id="testimonials-title"><span class="muted">What clients</span> say.</h2>
+      <ul class="quotes">
+          <li>
+            <figure class="quote">
+              <svg class="quote__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>
+              <blockquote class="quote__text"><p>Placeholder quote. Replace this with a real client testimonial about working with Digital Takhleeq: what they needed, how the project went and what changed for their business.</p></blockquote>
+              <figcaption class="quote__by"><span class="quote__avatar" aria-hidden="true"></span><span><span class="quote__name">Client name</span><span class="quote__role">Role, Company</span></span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="quote">
+              <svg class="quote__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>
+              <blockquote class="quote__text"><p>Placeholder quote. Keep it short and specific, two or three sentences about the result or the experience works best.</p></blockquote>
+              <figcaption class="quote__by"><span class="quote__avatar" aria-hidden="true"></span><span><span class="quote__name">Client name</span><span class="quote__role">Role, Company</span></span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="quote">
+              <svg class="quote__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>
+              <blockquote class="quote__text"><p>Placeholder quote. Add the client's name, role and company underneath, with their permission.</p></blockquote>
+              <figcaption class="quote__by"><span class="quote__avatar" aria-hidden="true"></span><span><span class="quote__name">Client name</span><span class="quote__role">Role, Company</span></span></figcaption>
+            </figure>
+          </li>
+      </ul>
+    </div>
+  </section>
 
-<!-- CONTACT -->
-<section class="section on-dark" id="contact">
-<div class="wrap split split-contact">
-<div class="split-copy" data-reveal>
-<p class="eyebrow">Start a project</p>
-<h2>Your business already has a system. Let us build the digital one.</h2>
-<p class="lead">Tell us what you want to achieve. We review your requirements and send back an architecture outline within 24 hours.</p>
-<ul class="contact-list">
-<li><svg class="ic"><use href="#i-mail"/></svg><div><small>Email</small><a href="mailto:digitaltakhleeq@gmail.com">digitaltakhleeq@gmail.com</a></div></li>
-<li><svg class="ic"><use href="#i-chat"/></svg><div><small>WhatsApp</small><a href="https://wa.me/923455052261?text=Hello%20Digital%20Takhleeq%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">+92 345 5052261</a></div></li>
-<li><svg class="ic"><use href="#i-pin"/></svg><div><small>Based in</small><span>Rawalpindi and Islamabad, Pakistan</span></div></li>
-</ul>
-</div>
+  <!-- Pricing: pick a service, set its options, see the price (static/js/pricing.js).
+       PKR for visitors in Pakistan, USD for everyone else, decided by the visitor's IP country (no switch).
+       Prices live in PLANS at the top of pricing.js. -->
+  <section class="pricing" id="pricing" aria-labelledby="pricing-title" data-rail-label="Pricing" data-pending>
+    <div class="column">
+      <div class="pricing__head">
+        <h2 class="pricing__title" id="pricing-title"><span class="muted">Starting</span> prices.</h2>
+      </div>
 
-<div class="form-card" data-reveal style="--d:.1s">
-<form id="contactForm" action="api/contact.php" method="post" novalidate>
-<div class="grid-2">
-<div class="field"><label for="f-name">Full name <span aria-hidden="true">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120"><p class="err" data-err="name"></p></div>
-<div class="field"><label for="f-email">Email address <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160"><p class="err" data-err="email"></p></div>
-</div>
-<div class="grid-2">
-<div class="field"><label for="f-phone">Phone or WhatsApp</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"><p class="err" data-err="phone"></p></div>
-<div class="field"><label for="f-company">Company or brand</label><input id="f-company" name="company" type="text" autocomplete="organization" maxlength="140"></div>
-</div>
+      <div class="builder">
+        <div class="builder__services" role="radiogroup" aria-label="Choose a service">
+          <p class="svc-group">Recommended</p>
+          <label class="svc">
+            <input type="radio" name="service" value="package" checked>
+            <span class="svc__body"><span class="svc__name">Launch Package</span><span class="svc__desc">Brand identity and a dynamic website, together.</span></span>
+            <span class="svc__hint" data-hint="package"></span>
+          </label>
+          <p class="svc-group">Or choose a single service</p>
+          <div class="svc-singles">
+            <label class="svc">
+              <input type="radio" name="service" value="website">
+              <span class="svc__body"><span class="svc__name">Website</span><span class="svc__desc">Static or dynamic, built from scratch.</span></span>
+              <span class="svc__hint" data-hint="website"></span>
+            </label>
+            <label class="svc">
+              <input type="radio" name="service" value="branding">
+              <span class="svc__body"><span class="svc__name">Branding</span><span class="svc__desc">Logo and brand identity.</span></span>
+              <span class="svc__hint" data-hint="branding"></span>
+            </label>
+            <label class="svc">
+              <input type="radio" name="service" value="design">
+              <span class="svc__body"><span class="svc__name">Web design</span><span class="svc__desc">UI and UX, with or without development.</span></span>
+              <span class="svc__hint" data-hint="design"></span>
+            </label>
+            <label class="svc">
+              <input type="radio" name="service" value="automation">
+              <span class="svc__body"><span class="svc__name">Automation</span><span class="svc__desc">AI agents and workflows.</span></span>
+              <span class="svc__hint" data-hint="automation"></span>
+            </label>
+            <label class="svc">
+              <input type="radio" name="service" value="marketing">
+              <span class="svc__body"><span class="svc__name">Marketing</span><span class="svc__desc">Content, campaigns and community.</span></span>
+              <span class="svc__hint" data-hint="marketing"></span>
+            </label>
+          </div>
+        </div>
 
-<fieldset class="field chips" id="svcChips">
-<legend>What do you need?</legend>
-<div class="chip-row">
-<label class="chip"><input type="checkbox" name="services[]" value="Websites"><span>Websites</span></label>
-<label class="chip"><input type="checkbox" name="services[]" value="Digital growth"><span>Digital growth</span></label>
-<label class="chip"><input type="checkbox" name="services[]" value="Social media"><span>Social media</span></label>
-<label class="chip"><input type="checkbox" name="services[]" value="Advertising"><span>Advertising</span></label>
-<label class="chip"><input type="checkbox" name="services[]" value="Automation"><span>Automation</span></label>
-<label class="chip"><input type="checkbox" name="services[]" value="Custom systems"><span>Custom systems</span></label>
-</div>
-</fieldset>
+        <div class="builder__card">
+          <div class="plan">
+            <span class="plan__eyebrow">Starting price</span>
+            <h3 class="plan__name">Launch Package</h3>
+            <p class="plan__blurb"></p>
+          </div>
 
-<fieldset class="field chips">
-<legend>Budget range</legend>
-<div class="chip-row">
-<label class="chip"><input type="radio" name="budget" value="Under PKR 50k"><span>Under PKR 50k</span></label>
-<label class="chip"><input type="radio" name="budget" value="PKR 50k to 100k"><span>PKR 50k to 100k</span></label>
-<label class="chip"><input type="radio" name="budget" value="PKR 100k to 250k"><span>PKR 100k to 250k</span></label>
-<label class="chip"><input type="radio" name="budget" value="PKR 250k to 500k"><span>PKR 250k to 500k</span></label>
-<label class="chip"><input type="radio" name="budget" value="PKR 500k+"><span>PKR 500k+</span></label>
-<label class="chip"><input type="radio" name="budget" value="USD or EUR project"><span>USD or EUR</span></label>
-</div>
-</fieldset>
+          <div class="plan__mid">
+            <div class="opts">
+              <div class="opt" data-opt="website" hidden>
+                <span class="opt__label">Type</span>
+                <div class="seg seg--dark" role="radiogroup" aria-label="Website type">
+                  <label><input type="radio" name="wtype" value="static" checked><span>Static</span></label>
+                  <label><input type="radio" name="wtype" value="dynamic"><span>Dynamic</span></label>
+                </div>
+              </div>
+              <div class="opt" data-opt="design" hidden>
+                <span class="opt__text"><span class="opt__label">Add development</span><span class="opt__delta" data-extra></span></span>
+                <label class="switch"><input type="checkbox" name="dev" aria-label="Add development"><span class="switch__track"></span></label>
+              </div>
+            </div>
 
-<fieldset class="field chips">
-<legend>Timeline</legend>
-<div class="chip-row">
-<label class="chip"><input type="radio" name="timeline" value="1 to 2 weeks"><span>1 to 2 weeks</span></label>
-<label class="chip"><input type="radio" name="timeline" value="2 to 4 weeks"><span>2 to 4 weeks</span></label>
-<label class="chip"><input type="radio" name="timeline" value="1 to 2 months"><span>1 to 2 months</span></label>
-<label class="chip"><input type="radio" name="timeline" value="Flexible"><span>Flexible</span></label>
-</div>
-</fieldset>
+            <ul class="plan__list"></ul>
+          </div>
 
-<div class="field"><label for="f-message">What do you want to achieve? <span aria-hidden="true">*</span></label><textarea id="f-message" name="message" rows="5" required maxlength="5000"></textarea><p class="err" data-err="message"></p></div>
+          <div class="plan__foot">
+            <div class="plan__price"><span class="plan__amount">PKR 150,000</span><span class="plan__note">Starting price, one-time</span></div>
+            <a class="btn btn--light btn--lg plan__cta" href="book.html">Book a call</a>
+          </div>
+        </div>
+      </div>
 
-<div class="hp" aria-hidden="true"><label for="f-website">Leave this field empty</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-<input type="hidden" name="ts" id="f-ts" value="">
+      <p class="pricing__note">These are starting prices. The final quote depends on your scope and is confirmed after a call.</p>
+    </div>
+  </section>
 
-<div class="field consent"><label class="check"><input id="f-consent" type="checkbox" name="consent" value="yes" required><span class="check-box"><svg class="ic"><use href="#i-check"/></svg></span><span>I agree that Digital Takhleeq may use these details to reply to my inquiry, as described in the <a href="privacy.html">Privacy Policy</a>.</span></label><p class="err" data-err="consent"></p></div>
+  <!-- FAQ: an accordion (static/js/faq.js). Without JavaScript every answer stays open. -->
+  <section class="faq" id="faq" aria-labelledby="faq-title" data-rail-label="FAQ">
+    <div class="column">
+      <div class="faq__layout">
+        <div class="faq__aside">
+          <h2 class="faq__title" id="faq-title"><span class="muted">Common</span> questions.</h2>
+          <p class="faq__text">Something else? Ask on the call and we&rsquo;ll answer it there.</p>
+          <a class="btn btn--dark btn--lg" href="book.html">Book a call</a>
+        </div>
+        <ul class="faq__list">
+          <li class="faq__item">
+            <h3 class="faq__h"><button class="faq__q" type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7"><span>What&rsquo;s the difference between web design and web development?</span><svg class="faq__icon" aria-hidden="true"><use href="#plus-thin"></use></svg></button></h3>
+            <div class="faq__a" id="faq-a7" role="region" aria-labelledby="faq-q7"><div><p>Web design means we plan and design how the site looks before any code is written, so the result is made for your brand. Development only means the site is built straight in code with no design stage. It works well and costs less, but it usually looks more generic. If first impressions matter to your business, we recommend design first.</p></div></div>
+          </li>
+          <li class="faq__item">
+            <h3 class="faq__h"><button class="faq__q" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1"><span>What&rsquo;s the difference between a static and a dynamic website?</span><svg class="faq__icon" aria-hidden="true"><use href="#plus-thin"></use></svg></button></h3>
+            <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>A static website has fixed content. It is simple, fast and quick to launch. A dynamic website lets you edit its content yourself, which suits a business that changes products or posts often.</p></div></div>
+          </li>
+          <li class="faq__item">
+            <h3 class="faq__h"><button class="faq__q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span>What does the Launch Package include?</span><svg class="faq__icon" aria-hidden="true"><use href="#plus-thin"></use></svg></button></h3>
+            <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>A brand identity with your logo, and a dynamic website designed and built to match, by one team on one timeline. You also get the editable source files.</p></div></div>
+          </li>
+          <li class="faq__item">
+            <h3 class="faq__h"><button class="faq__q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>Do I get the files and the code?</span><svg class="faq__icon" aria-hidden="true"><use href="#plus-thin"></use></svg></button></h3>
+            <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Yes. You get the editable design files and the full source code of your website.</p></div></div>
+          </li>
+          <li class="faq__item">
+            <h3 class="faq__h"><button class="faq__q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span>Can I start with design and add development later?</span><svg class="faq__icon" aria-hidden="true"><use href="#plus-thin"></use></svg></button></h3>
+            <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Yes. Web design is available on its own, and you can add development to the same project later.</p></div></div>
+          </li>
+          <li class="faq__item">
+            <h3 class="faq__h"><button class="faq__q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span>How long does a project take?</span><svg class="faq__icon" aria-hidden="true"><use href="#plus-thin"></use></svg></button></h3>
+            <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>It depends on the scope. We agree a timeline on the first call, before any work starts.</p></div></div>
+          </li>
+          <li class="faq__item">
+            <h3 class="faq__h"><button class="faq__q" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6"><span>How do we get started?</span><svg class="faq__icon" aria-hidden="true"><use href="#plus-thin"></use></svg></button></h3>
+            <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p>Book a call. We talk through your business and goals, then agree on scope, timeline and budget. After that we plan, design, build and launch.</p></div></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-<p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-<button class="btn btn-navy btn-block" type="submit" id="submitBtn"><span class="btn-label">Send project inquiry</span><span class="spinner" aria-hidden="true"></span></button>
-</form>
+  <!-- Closing call to action -->
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="column">
+      <div class="cta__card">
+        <div class="cta__body">
+          <h2 class="cta__title" id="cta-title">Have a project in mind?</h2>
+          <p class="cta__text">Book a call and tell us what you need. We&rsquo;ll tell you what it takes and what it costs.</p>
+          <a class="btn btn--light btn--lg" href="book.html">Book a call</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<div class="success" id="formSuccess" hidden tabindex="-1">
-<span class="success-ic"><svg class="ic"><use href="#i-check"/></svg></span>
-<h3>Thank you. Your inquiry is in.</h3>
-<p>We have received your message and sent a confirmation to your email. Expect a reply within 24 hours.</p>
-<a class="link" href="#top">Back to the top <svg class="ic"><use href="#i-arrow"/></svg></a>
-</div>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="column footer__inner">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="brand" href="#top" aria-label="Digital Takhleeq, back to the top">
+            <img class="brand__mark" src="static/img/logo.svg" alt="" width="17" height="24">
+            Digital Takhleeq
+          </a>
+          <p class="footer__about">Websites, apps and automation for your business.</p>
+          <p class="footer__contact">Rawalpindi &amp; Islamabad, Pakistan<br>
+          <a href="https://wa.me/923455052261" target="_blank" rel="noopener">WhatsApp +92 345 5052261</a><br>
+          <a href="mailto:digitaltakhleeq@gmail.com">digitaltakhleeq@gmail.com</a></p>
+          <p class="footer__social"><a href="https://www.facebook.com/digitaltakhleeq" target="_blank" rel="noopener">Facebook</a> <a href="https://www.instagram.com/digitaltakhleeq" target="_blank" rel="noopener">Instagram</a> <a href="https://www.linkedin.com/company/digitaltakhleeq" target="_blank" rel="noopener">LinkedIn</a> <a href="https://github.com/digitaltakhleeq" target="_blank" rel="noopener">GitHub</a></p>
+        </div>
 
-<div class="fallback" id="formFallback" hidden tabindex="-1">
-<h3>We could not send that just now.</h3>
-<p>Nothing is lost. Your inquiry is ready as a message, so send it from WhatsApp or your email app and we will pick it up from there.</p>
-<div class="fallback-actions">
-<a class="btn btn-navy btn-sm" id="fbWa" href="https://wa.me/923455052261?text=Hello%20Digital%20Takhleeq%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Send on WhatsApp</a>
-<a class="btn btn-line btn-sm" id="fbMail" href="mailto:digitaltakhleeq@gmail.com">Send from email</a>
-</div>
-</div>
-</div>
-</div>
-</section>
+        <nav class="footer__nav" aria-label="Footer">
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#process">Process</a></li>
+          </ul>
+          <ul>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+          <ul>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="refunds.html">Refunds</a></li>
+            <li><a href="standards.html">Standards</a></li>
+          </ul>
+        </nav>
 
-</main>
+      </div>
 
-<footer class="site-footer">
-<div class="wrap">
-<div class="foot-grid">
-<div class="foot-brand">
-<a class="brand" href="#top" aria-label="Digital Takhleeq, back to top">
-<svg class="brand-mark" aria-hidden="true"><use href="#i-mark"/></svg>
-<span class="brand-word"><span>Digital</span> <b>Takhleeq</b></span>
-</a>
-<p>From ideas to intelligent systems. A software house in Rawalpindi and Islamabad.</p>
-<ul class="social">
-<li><a href="https://www.facebook.com/digitaltakhleeq" target="_blank" rel="noopener me" aria-label="Digital Takhleeq on Facebook"><svg class="ic"><use href="#i-fb"/></svg></a></li>
-<li><a href="https://www.instagram.com/digitaltakhleeq" target="_blank" rel="noopener me" aria-label="Digital Takhleeq on Instagram"><svg class="ic"><use href="#i-ig"/></svg></a></li>
-<li><a href="https://www.linkedin.com/company/digitaltakhleeq" target="_blank" rel="noopener me" aria-label="Digital Takhleeq on LinkedIn"><svg class="ic"><use href="#i-in"/></svg></a></li>
-<li><a href="https://github.com/digitaltakhleeq" target="_blank" rel="noopener me" aria-label="Digital Takhleeq on GitHub"><svg class="ic"><use href="#i-gh"/></svg></a></li>
-</ul>
-</div>
-<nav class="foot-col" aria-label="Services">
-<h4>Services</h4>
-<a href="#services">Websites</a><a href="#services">Digital growth</a><a href="#services">Automation</a><a href="#services">Custom systems</a>
-</nav>
-<nav class="foot-col" aria-label="Company">
-<h4>Company</h4>
-<a href="#system">System</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#about">About</a>
-</nav>
-<div class="foot-col">
-<h4>Contact</h4>
-<a href="mailto:digitaltakhleeq@gmail.com">digitaltakhleeq@gmail.com</a>
-<a href="https://wa.me/923455052261" target="_blank" rel="noopener">+92 345 5052261</a>
-<span>Rawalpindi and Islamabad</span>
-</div>
-</div>
-<div class="foot-bottom">
-<span>© <span id="year">2026</span> Digital Takhleeq. All rights reserved.</span>
-<span class="foot-legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></span>
-</div>
-</div>
-</footer>
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; 2026 Digital Takhleeq. All rights reserved.</p>
+        <a class="footer__totop" href="#top">Back to top <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.5v-9M4 7l4-4 4 4"/></svg></a>
+      </div>
+    </div>
+  </footer>
 
-<a class="wa-float" id="waFloat" href="https://wa.me/923455052261?text=Hello%20Digital%20Takhleeq%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-<svg class="ic"><use href="#i-chat"/></svg><span>WhatsApp</span>
-</a>
+  <!-- Scroll rail (desktop). Sections are any element with data-rail-label. -->
+  <div class="rail" aria-hidden="true">
+    <div class="rail__track"><div class="rail__thumb"></div></div>
+    <span class="rail__label"></span>
+  </div>
 
-<script src="assets/data/pricing.js" defer></script>
-<script src="assets/js/main.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="static/js/smooth-scroll.js" defer></script>
+  <script src="static/js/secnav.js" defer></script>
+  <script src="static/js/topbar.js" defer></script>
+  <script src="static/js/hero-art.js" defer></script>
+  <script src="static/js/illustrations.js" defer></script>
+  <script src="static/js/process.js" defer></script>
+  <script src="static/js/geo.js" defer></script>
+  <script src="static/js/pricing.js" defer></script>
+  <script src="static/js/faq.js" defer></script>
+  <script src="static/js/cta.js" defer></script>
+  <script src="static/js/scroll-rail.js" defer></script>
 </body>
 </html>

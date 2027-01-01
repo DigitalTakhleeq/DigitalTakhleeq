@@ -1,0 +1,15 @@
+/* ---------- 404 page ----------
+   One block, left-aligned on the same edge as the logo in the header, and set a little above the middle of the screen.
+   The headline and the sentence under it sit close together; the button sits a little lower. */
+.nf {
+  display: flex; align-items: center; justify-content: center;
+  min-height: calc(100svh - 96px); padding: 24px clamp(20px, 4vw, 48px) clamp(48px, 12vh, 140px);
+}
+.nf .column { max-width: var(--services-width); gap: 0; }       /* the same width as the header, so the text lines up with the logo */
+.nf .lead { max-width: 40ch; margin: 6px 0 0; }
+
+/* The button under the text, lower than the text above it, the same size as before */
+.nf .hero__actions { margin-top: 16px; }
+@media (min-width: 801px) { .nf .hero__actions .btn { min-height: 40px; border-radius: 10px; } }
+
+@media (max-width: 999px) { .nf { min-height: calc(100svh - 56px); } }

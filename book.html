@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a call | Digital Takhleeq</title>
+  <link rel="icon" type="image/svg+xml" href="static/img/favicon.svg">
+  <link rel="icon" href="static/img/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
+  <meta name="description" content="Tell us about your project and pick a time for a call with Digital Takhleeq.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/main.css">
+  <link rel="stylesheet" href="static/css/book.css">
+  <link rel="stylesheet" href="static/css/topbar.css">
+  <link rel="stylesheet" href="static/css/responsive.css">
+</head>
+<body class="book">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="ring" viewBox="0 0 36 36">
+      <circle class="ring__base" cx="18" cy="18" r="16" pathLength="100"/>
+      <circle class="ring__cut" cx="18" cy="18" r="16" pathLength="100"/>
+      <circle class="ring__arc" cx="18" cy="18" r="16" pathLength="100"/>
+    </symbol>
+  </svg>
+
+  <header class="book__top">
+    <script src="static/js/navbar.js" data-variant="page"></script>
+  </header>
+
+  <!-- Progress: a ring per step. The current ring is dotted and a solid arc grows around it as the step is filled in,
+       a step you have passed gets a check (the arc still shows how much was really filled), upcoming steps are gray and dotted.
+       Steps you have already reached are buttons, so you can go back. On desktop this sits at the left of the screen,
+       vertically centered; on smaller screens it moves to the top. (static/js/booking.js) -->
+  <nav class="rail" aria-label="Progress">
+    <ol class="rail__steps">
+      <li class="rail__step is-current">
+        <button class="rail__btn" type="button" data-goto="0" aria-current="step">
+          <span class="ring" aria-hidden="true"><svg class="ring__svg" viewBox="0 0 36 36"><use href="#ring"></use></svg><span class="ring__no">1</span><svg class="ring__check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="rail__label">Your details</span>
+        </button>
+      </li>
+      <li class="rail__step is-next">
+        <button class="rail__btn" type="button" data-goto="1" disabled>
+          <span class="ring" aria-hidden="true"><svg class="ring__svg" viewBox="0 0 36 36"><use href="#ring"></use></svg><span class="ring__no">2</span><svg class="ring__check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="rail__label">Services</span>
+        </button>
+      </li>
+      <li class="rail__step is-later">
+        <button class="rail__btn" type="button" data-goto="2" disabled>
+          <span class="ring" aria-hidden="true"><svg class="ring__svg" viewBox="0 0 36 36"><use href="#ring"></use></svg><span class="ring__no">3</span><svg class="ring__check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="rail__label">Budget</span>
+        </button>
+      </li>
+      <li class="rail__step is-later">
+        <button class="rail__btn" type="button" data-goto="3" disabled>
+          <span class="ring" aria-hidden="true"><svg class="ring__svg" viewBox="0 0 36 36"><use href="#ring"></use></svg><span class="ring__no">4</span><svg class="ring__check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="rail__label">Time</span>
+        </button>
+      </li>
+      <li class="rail__step is-later">
+        <button class="rail__btn" type="button" data-goto="4" disabled>
+          <span class="ring" aria-hidden="true"><svg class="ring__svg" viewBox="0 0 36 36"><use href="#ring"></use></svg><span class="ring__no">5</span><svg class="ring__check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="rail__label">Confirm</span>
+        </button>
+      </li>
+    </ol>
+  </nav>
+
+  <main class="book__main">
+    <!-- To receive bookings, put a form endpoint in data-endpoint (for example a Formspree or Web3Forms URL).
+         Each booking is sent to it as JSON. See static/js/booking.js. -->
+    <form class="booking" id="booking" novalidate data-endpoint="https://script.google.com/macros/s/AKfycbww0EXFezFsXBDr07zxrYTepX_zZsKtabQNkqiAQvaUoEO_w1aq3YKmmoJ9x-L64VoHyg/exec" data-availability="https://script.google.com/macros/s/AKfycbww0EXFezFsXBDr07zxrYTepX_zZsKtabQNkqiAQvaUoEO_w1aq3YKmmoJ9x-L64VoHyg/exec">
+      <noscript><p class="form-error">Please turn on JavaScript to book a call.</p></noscript>
+
+      <!-- Step 1: details -->
+      <section class="panel" data-panel="0" aria-labelledby="h-details">
+        <header class="panel__head">
+          <p class="panel__eyebrow">Step 1 of 5</p>
+          <h1 class="book__h" id="h-details" tabindex="-1">Your details.</h1>
+          <p class="book__sub">We use these to confirm the call and follow up.</p>
+        </header>
+
+        <div class="fields">
+          <div class="field">
+            <label class="field__label" for="f-name">Name</label>
+            <input class="field__input" id="f-name" name="name" type="text" autocomplete="name" enterkeyhint="next" aria-describedby="e-name">
+            <p class="field__error" id="e-name" aria-live="polite" hidden></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="f-email">Email</label>
+            <input class="field__input" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next" aria-describedby="e-email">
+            <p class="field__error" id="e-email" aria-live="polite" hidden></p>
+          </div>
+          <div class="fields__row">
+            <div class="field">
+              <label class="field__label" for="f-phone">Phone <span class="field__opt">optional</span></label>
+              <input class="field__input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" aria-describedby="e-phone">
+              <p class="field__error" id="e-phone" aria-live="polite" hidden></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-profession">Profession <span class="field__opt">optional</span></label>
+              <input class="field__input" id="f-profession" name="profession" type="text" autocomplete="organization-title" enterkeyhint="done">
+            </div>
+          </div>
+        </div>
+        <div class="agree">
+          <label class="check" for="f-agree">
+            <input class="check__input" type="checkbox" id="f-agree" name="agree" aria-describedby="e-agree">
+            <span class="check__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="check__text">I have read and agree to the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>, <a href="refunds.html" target="_blank" rel="noopener">refund policy</a> and <a href="standards.html" target="_blank" rel="noopener">standards</a>.</span>
+          </label>
+          <p class="field__error" id="e-agree" aria-live="polite" hidden></p>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+        <footer class="panel__foot">
+          <button class="btn btn--dark btn--lg" type="submit">Continue <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4l4 4-4 4"/></svg></button>
+        </footer>
+      </section>
+
+      <!-- Step 2: services -->
+      <section class="panel" data-panel="1" aria-labelledby="h-services" hidden>
+        <header class="panel__head">
+          <p class="panel__eyebrow">Step 2 of 5</p>
+          <h1 class="book__h" id="h-services" tabindex="-1">What do you need?</h1>
+          <p class="book__sub">Pick everything that applies.</p>
+        </header>
+
+        <fieldset class="group" aria-describedby="e-services">
+          <legend class="field__label">Services <span class="field__opt">select all that apply</span></legend>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="service" value="Launch Package"><span class="opt__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt__text">Launch Package</span></label>
+            <label class="opt"><input type="checkbox" name="service" value="Website"><span class="opt__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt__text">Website</span></label>
+            <label class="opt"><input type="checkbox" name="service" value="Branding"><span class="opt__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt__text">Branding</span></label>
+            <label class="opt"><input type="checkbox" name="service" value="Web design"><span class="opt__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt__text">Web design</span></label>
+            <label class="opt"><input type="checkbox" name="service" value="Automation"><span class="opt__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt__text">Automation</span></label>
+            <label class="opt"><input type="checkbox" name="service" value="Marketing"><span class="opt__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt__text">Marketing</span></label>
+          </div>
+          <p class="field__error" id="e-services" aria-live="polite" hidden></p>
+        </fieldset>
+
+        <footer class="panel__foot">
+          <button class="btn btn--ghost btn--lg" type="button" data-back><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 8h-9M7 4 3 8l4 4"/></svg> Back</button>
+          <button class="btn btn--dark btn--lg" type="submit">Continue <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4l4 4-4 4"/></svg></button>
+        </footer>
+      </section>
+
+      <!-- Step 3: budget -->
+      <section class="panel" data-panel="2" aria-labelledby="h-budget" hidden>
+        <header class="panel__head">
+          <p class="panel__eyebrow">Step 3 of 5</p>
+          <h1 class="book__h" id="h-budget" tabindex="-1">What&rsquo;s your budget?</h1>
+          <p class="book__sub">A rough range is fine. Choose one, or enter your own amount.</p>
+        </header>
+
+        <fieldset class="group" aria-describedby="e-budget">
+          <legend class="field__label">Budget</legend>
+          <!-- The ranges are filled in by booking.js in PKR or USD, following the visitor's IP country -->
+          <div class="opts opts--radio" id="budget-opts"></div>
+          <p class="field__error" id="e-budget" aria-live="polite" hidden></p>
+        </fieldset>
+
+        <div class="field custom" id="custom-budget" hidden>
+          <label class="field__label" for="f-custom">Your budget</label>
+          <div class="money">
+            <span class="money__cur" id="money-cur">$</span>
+            <input class="money__input" id="f-custom" name="customBudget" type="text" inputmode="numeric" autocomplete="off" aria-describedby="e-custom">
+          </div>
+          <p class="field__error" id="e-custom" aria-live="polite" hidden></p>
+        </div>
+
+        <footer class="panel__foot">
+          <button class="btn btn--ghost btn--lg" type="button" data-back><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 8h-9M7 4 3 8l4 4"/></svg> Back</button>
+          <button class="btn btn--dark btn--lg" type="submit">Continue <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4l4 4-4 4"/></svg></button>
+        </footer>
+      </section>
+
+      <!-- Step 4: pick a time for the call (built by static/js/calendar.js) -->
+      <section class="panel panel--wide" data-panel="3" aria-labelledby="h-time" hidden>
+        <header class="panel__head">
+          <p class="panel__eyebrow">Step 4 of 5</p>
+          <h1 class="book__h" id="h-time" tabindex="-1">Pick a time.</h1>
+          <p class="book__sub">Choose a day and a time for the call.</p>
+        </header>
+
+        <div class="cal" id="cal">
+          <!-- left: the month -->
+          <div class="cal__left">
+            <div class="cal__bar">
+              <h2 class="cal__month" id="cal-month" aria-live="polite"></h2>
+              <div class="cal__nav">
+                <button class="cal__navbtn" type="button" id="cal-prev" aria-label="Previous month"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+                <button class="cal__navbtn" type="button" id="cal-next" aria-label="Next month"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+              </div>
+            </div>
+            <div class="cal__week" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+            <div class="cal__grid" id="cal-grid"></div>
+          </div>
+
+          <!-- right (below on small screens): the times for the picked day, as a list or on a sliding ruler -->
+          <div class="cal__times" id="cal-times">
+            <p class="cal__hint" id="cal-hint">Pick a day to see the free times.</p>
+            <div class="cal__head" id="cal-head" hidden>
+              <p class="cal__when" id="cal-when"></p>
+              <div class="cal__mode" role="group" aria-label="How to pick the time">
+                <button type="button" class="cal__modebtn" data-mode="list" aria-pressed="true">List</button>
+                <button type="button" class="cal__modebtn" data-mode="slide" aria-pressed="false">Slide</button>
+              </div>
+            </div>
+            <div class="cal__slots" id="cal-slots" hidden></div>
+            <div class="cal__ruler" id="cal-ruler" hidden></div>
+          </div>
+
+          <p class="cal__status" id="cal-status" aria-live="polite" hidden></p>
+          <p class="cal__tz" id="cal-tz"></p>
+        </div>
+        <p class="field__error" id="e-time" aria-live="polite" hidden></p>
+
+        <footer class="panel__foot">
+          <button class="btn btn--ghost btn--lg" type="button" data-back><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 8h-9M7 4 3 8l4 4"/></svg> Back</button>
+          <button class="btn btn--dark btn--lg" type="submit">Continue <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4l4 4-4 4"/></svg></button>
+        </footer>
+      </section>
+
+      <!-- Step 5: confirm -->
+      <section class="panel" data-panel="4" aria-labelledby="h-confirm" hidden>
+        <header class="panel__head">
+          <p class="panel__eyebrow">Step 5 of 5</p>
+          <h1 class="book__h" id="h-confirm" tabindex="-1">Check and confirm.</h1>
+          <p class="book__sub">Review your details and add anything else we should know.</p>
+        </header>
+
+        <dl class="summary" id="summary"></dl>
+
+        <div class="fields">
+          <div class="field">
+            <label class="field__label" for="f-note">Anything else? <span class="field__opt">optional</span></label>
+            <textarea class="field__input field__input--area" id="f-note" name="note" rows="3"></textarea>
+          </div>
+        </div>
+        <p class="form-error" id="e-submit" aria-live="polite" hidden></p>
+
+        <footer class="panel__foot">
+          <button class="btn btn--ghost btn--lg" type="button" data-back><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 8h-9M7 4 3 8l4 4"/></svg> Back</button>
+          <button class="btn btn--dark btn--lg" type="submit" id="submit">Complete booking</button>
+        </footer>
+      </section>
+
+      <!-- Done: the five step rings fly in from the left and land as one black tile with a check (booking.js, book.css) -->
+      <section class="panel panel--done" data-panel="done" aria-labelledby="h-done" hidden>
+        <div class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8.5 16.6 13.7 21.8 23.5 10.4" pathLength="100"/></svg></div>
+
+        <header class="done__head done__rise" style="--d:.1s">
+          <h1 class="book__h" id="h-done" tabindex="-1">You&rsquo;re booked.</h1>
+          <p class="book__sub" id="done-text"></p>
+        </header>
+
+        <div class="done__card done__rise" style="--d:.25s">
+          <span class="done__zone" id="done-zone"></span>
+          <p class="done__time" id="done-time"></p>
+          <p class="done__day" id="done-day"></p>
+        </div>
+
+        <p class="done__meta done__rise" id="done-meta" style="--d:.4s"></p>
+
+        <footer class="done__foot done__rise" style="--d:.5s">
+          <a class="btn btn--dark btn--lg" href="index.html">Back to site</a>
+        </footer>
+      </section>
+    </form>
+  </main>
+
+  <footer class="book__foot">
+    <p class="book__foot-note">We only use these details to get in touch about your project.</p>
+    <nav class="book__foot-nav" aria-label="Policies">
+      <a href="privacy.html">Privacy</a>
+      <a href="refunds.html">Refunds</a>
+      <a href="standards.html">Standards</a>
+    </nav>
+  </footer>
+
+  <script src="static/js/geo.js" defer></script>
+  <script src="static/js/topbar.js" defer></script>
+  <script src="static/js/calendar.js" defer></script>
+  <script src="static/js/booking.js" defer></script>
+</body>
+</html>
