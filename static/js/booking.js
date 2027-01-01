@@ -50,6 +50,7 @@
   }
   renderBudget();
   if (window.DTGeo) DTGeo.currency().then(function (c) { state.cur = c; renderBudget(); });
+  if (window.DTGeo) DTGeo.country().then(function (c) { state.country = c || ''; });
 
   /* ----- errors ----- */
   function setError(input, id, msg) {
@@ -194,7 +195,7 @@
   function payload() {
     var data = {
       name: val('name'), email: val('email'), phone: val('phone'), profession: val('profession'),
-      services: services(), budget: budgetLabel(), currency: state.cur, note: val('note'),
+      services: services(), budget: budgetLabel(), currency: state.cur, country: state.country, note: val('note'),
       call: window.DTCalendar ? DTCalendar.value() : null,
       source: 'book page', sentAt: new Date().toISOString()
     };
