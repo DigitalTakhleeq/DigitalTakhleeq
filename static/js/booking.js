@@ -1,7 +1,7 @@
 /* ---------- Booking: four steps (details, services, budget, confirm), then send ----------
    Progress is a ring per step: it fills as the step is filled in. A step you have passed gets a check only if it was
    filled in completely; otherwise its ring stays as full as it really is. Steps you have reached can be clicked to go back.
-   Name and email are required; phone and profession are optional. Budget ranges are shown in PKR for a
+   Name, email and WhatsApp number are required; profession is optional. Budget ranges are shown in PKR for a
    confirmed Pakistani IP and in USD for everyone else (see geo.js). No prices are shown on this page.
 
    Sending: a static site has no server, so a booking is POSTed as JSON to the URL in `data-endpoint` on
@@ -19,7 +19,7 @@
   var SYMBOL = { PKR: 'PKR ', USD: '$' };
   var CHECK = '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  function phoneValid(p) { var d = p.replace(/\D/g, ''); return !p || (/^[+()\d\s.\-]+$/.test(p) && d.length >= 7 && d.length <= 15); }
+  function phoneValid(p) { var d = p.replace(/\D/g, ''); return (/^[+()\d\s.\-]+$/.test(p) && d.length >= 7 && d.length <= 15); }
 
   var $ = function (s) { return form.querySelector(s); }, $$ = function (s) { return [].slice.call(form.querySelectorAll(s)); };
   var panels = $$('[data-panel]'), rail = [].slice.call(document.querySelectorAll('.rail__step'));
@@ -68,7 +68,7 @@
     setError(email, 'e-email', emailOk ? '' : (e ? 'Please enter a valid email address.' : 'Please enter your email.'));
     if (!emailOk) bad = bad || email;
     var phoneOk = phoneValid(p);
-    setError(phone, 'e-phone', phoneOk ? '' : 'Please check this number, or leave it empty.');
+    setError(phone, 'e-phone', phoneOk ? '' : 'Please enter your WhatsApp number.');
     if (!phoneOk) bad = bad || phone;
     var agree = form.elements.agree;
     setError(agree, 'e-agree', agree.checked ? '' : 'Please read and agree to continue.');
@@ -179,7 +179,7 @@
   /* ----- confirm step ----- */
   function renderSummary() {
     var rows = [['Name', val('name')], ['Email', val('email')]];
-    if (val('phone')) rows.push(['Phone', val('phone')]);
+    if (val('phone')) rows.push(['WhatsApp', val('phone')]);
     if (val('profession')) rows.push(['Profession', val('profession')]);
     rows.push(['Services', services().join(', ')], ['Budget', budgetLabel()]);
     var call = window.DTCalendar && DTCalendar.value();
@@ -230,8 +230,8 @@
   function finish() {
     state.finished = true;
     var first = val('name').split(/\s+/)[0], call = window.DTCalendar && DTCalendar.value(), when = call && new Date(call.start);
-    $('#h-done').textContent = 'You’re booked, ' + first + '.';
-    $('#done-text').textContent = 'We’ve sent a confirmation to ' + val('email') + '.';
+    $('#h-done').textContent = 'Request sent, ' + first + '.';
+    $('#done-text').textContent = 'We’ll message you on WhatsApp at ' + val('phone') + ' to confirm.';
     $('.done__card').hidden = !when;
     if (when) {
       var zone = '';
@@ -265,14 +265,6 @@
       .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.json(); })
       .then(function (j) {
         if (j && j.ok) { finish(); return; }
-        if (j && j.error === 'slot_taken') {                   // someone else took the time, or it just closed: back to the calendar
-          btn.disabled = false; btn.textContent = label;
-          go(3);
-          (window.DTCalendar ? DTCalendar.reload() : Promise.resolve()).then(function () {   // fresh times first, then the message
-            setError(null, 'e-time', 'That time was just taken. Please pick another one.');
-          });
-          return;
-        }
         if (j && j.error === 'closed') {                          // paused from the admin page
           err.textContent = 'Bookings are paused right now, so nothing was sent. Please check back soon.'; err.hidden = false;
           btn.disabled = false; btn.textContent = label;
