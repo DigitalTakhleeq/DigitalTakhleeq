@@ -153,7 +153,8 @@
     if (h) h.focus({ preventScroll: true });
   }
 
-  function show(i) { state.step = i; if (i === LAST) renderSummary(); showPanel(i); }
+  function track(name) { document.dispatchEvent(new CustomEvent('dt:step', { detail: name })); }
+  function show(i) { state.step = i; if (i === LAST) renderSummary(); showPanel(i); track(STEPS[i]); }
   function go(i) { history.pushState({ step: i }, '', '#' + STEPS[i]); show(i); }
 
   function next() {
@@ -242,7 +243,7 @@
     }
     $('#done-meta').textContent = [services().join(', '), budgetLabel()].filter(Boolean).join('  |  ');
     history.replaceState(null, '', location.pathname + '#done');
-    showPanel('done');
+    showPanel('done'); track('done');
     var landed = function () { document.body.classList.add('is-booked', 'is-landed'); };
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { landed(); return; }
     requestAnimationFrame(function () { flyRings(landed); });
@@ -253,8 +254,8 @@
     err.hidden = true;
     if (form.elements.website.value) { finish(); return; }   // the hidden field is filled only by bots: act as if it worked, send nothing
     if (!endpoint) {
-      err.textContent = 'Booking is not connected yet, so nothing was sent. Please try again later.'; err.hidden = false;
-      console.error('booking: set data-endpoint on <form id="booking"> in book.html');
+      err.textContent = 'Booking is not connected yet, so nothing was sent. Please message us on WhatsApp +92 345 5052261.'; err.hidden = false;
+      console.error('booking: set DT_API in static/js/config.js');
       return;
     }
     var label = btn.textContent;
@@ -274,6 +275,11 @@
         }
         if (j && j.error === 'closed') {                          // paused from the admin page
           err.textContent = 'Bookings are paused right now, so nothing was sent. Please check back soon.'; err.hidden = false;
+          btn.disabled = false; btn.textContent = label;
+          return;
+        }
+        if (j && j.error === 'rate_limit') {
+          err.textContent = 'Too many bookings right now, so nothing was sent. Please message us on WhatsApp +92 345 5052261.'; err.hidden = false;
           btn.disabled = false; btn.textContent = label;
           return;
         }

@@ -71,9 +71,8 @@
   </nav>
 
   <main class="book__main">
-    <!-- To receive bookings, put a form endpoint in data-endpoint (for example a Formspree or Web3Forms URL).
-         Each booking is sent to it as JSON. See static/js/booking.js. -->
-    <form class="booking" id="booking" novalidate data-endpoint="https://script.google.com/macros/s/AKfycbww0EXFezFsXBDr07zxrYTepX_zZsKtabQNkqiAQvaUoEO_w1aq3YKmmoJ9x-L64VoHyg/exec" data-availability="https://script.google.com/macros/s/AKfycbww0EXFezFsXBDr07zxrYTepX_zZsKtabQNkqiAQvaUoEO_w1aq3YKmmoJ9x-L64VoHyg/exec">
+    <!-- The backend address is set in static/js/config.js -->
+    <form class="booking" id="booking" novalidate>
       <noscript><p class="form-error">Please turn on JavaScript to book a call.</p></noscript>
 
       <!-- Step 1: details -->
@@ -284,6 +283,8 @@
   </footer>
 
   <script src="static/js/geo.js" defer></script>
+  <script src="static/js/config.js" defer></script>
+  <script src="static/js/analytics.js" defer></script>
   <script src="static/js/topbar.js" defer></script>
   <script src="static/js/calendar.js" defer></script>
   <script src="static/js/booking.js" defer></script>
